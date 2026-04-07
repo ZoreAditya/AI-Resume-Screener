@@ -1,0 +1,90 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+      - postgres
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:29092
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+  postgres:
+    image: postgres:15
+    container_name: resume-postgres
+    environment:
+      POSTGRES_DB: resumescreener
+      POSTGRES_USER: aditya
+      POSTGRES_PASSWORD: aditya123
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7.2
+    container_name: resume-redis
+    ports:
+      - "6379:6379"
+
+  api-service:
+    build:
+      context: ./api-service
+    container_name: resume-api-service
+    depends_on:
+      - postgres
+      - redis
+      - kafka
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/resumescreener?options=-c%20TimeZone%3DUTC
+      SPRING_DATASOURCE_USERNAME: aditya
+      SPRING_DATASOURCE_PASSWORD: aditya123
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_SECRET: r9Kx2mQ7vLp4NzT1cHb8WyEa5Uf3JsD0qVr6YnM2PkX9LtC4ZwF7GhS1DbR8QeUv
+      GOOGLE_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
+      GEMINI_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
+    ports:
+      - "8080:8080"
+
+  ai-worker-service:
+    build:
+      context: ./ai-worker-service
+    container_name: resume-ai-worker-service
+    depends_on:
+      - postgres
+      - kafka
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/resumescreener?options=-c%20TimeZone%3DUTC
+      SPRING_DATASOURCE_USERNAME: aditya
+      SPRING_DATASOURCE_PASSWORD: aditya123
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      GOOGLE_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
+      GEMINI_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
+
+    ports:
+      - "8081:8081"
+
+volumes:
+  pgdata:

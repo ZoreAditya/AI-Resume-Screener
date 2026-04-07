@@ -1,0 +1,54 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: api-service
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:5433/resumescreener?options=-c%20TimeZone%3DUTC}
+    username: ${SPRING_DATASOURCE_USERNAME:aditya}
+    password: ${SPRING_DATASOURCE_PASSWORD:aditya123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+kafka:
+  topic:
+    screening-request: screening-request-topic
+
+app:
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:3001
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:change-this-jwt-secret-to-a-long-random-value-for-production}
+    expiration-ms: 3600000
+
+gemini:
+  api-key: ${GOOGLE_API_KEY:${GEMINI_API_KEY:}}
+  model: gemini-2.5-flash

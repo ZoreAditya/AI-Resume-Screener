@@ -1,0 +1,18 @@
+2026-04-03 12:48:01.629717+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "APP_USERS" not found (this database is empty); SQL statement:
+select au1_0.id,au1_0.created_at,au1_0.email,au1_0.full_name,au1_0.password_hash from app_users au1_0 where upper(au1_0.email)=upper(?) [42104-224]
+2026-04-03 12:48:11.970435+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "APP_USERS" not found (this database is empty); SQL statement:
+select au1_0.id,au1_0.created_at,au1_0.email,au1_0.full_name,au1_0.password_hash from app_users au1_0 where upper(au1_0.email)=upper(?) [42104-224]
+2026-04-03 12:48:13.381931+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "APP_USERS" not found (this database is empty); SQL statement:
+select au1_0.id,au1_0.created_at,au1_0.email,au1_0.full_name,au1_0.password_hash from app_users au1_0 where upper(au1_0.email)=upper(?) [42104-224]
+2026-04-03 13:08:44.789766+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "APP_USERS" not found (this database is empty); SQL statement:
+select au1_0.id,au1_0.created_at,au1_0.email,au1_0.full_name,au1_0.password_hash from app_users au1_0 where upper(au1_0.email)=upper(?) [42104-224]
+2026-04-03 13:09:20.642875+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "APP_USERS" not found (this database is empty); SQL statement:
+select au1_0.id from app_users au1_0 where upper(au1_0.email)=upper(?) fetch first ? rows only [42104-224]
+2026-04-03 13:09:24.220352+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "APP_USERS" not found (this database is empty); SQL statement:
+select au1_0.id from app_users au1_0 where upper(au1_0.email)=upper(?) fetch first ? rows only [42104-224]

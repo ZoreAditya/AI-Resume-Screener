@@ -1,0 +1,8 @@
+com\aditya\aiworker\repository\ScreeningRequestRepository.class
+com\aditya\aiworker\AiWorkerServiceApplication.class
+com\aditya\aiworker\service\ResumeAnalysisService.class
+com\aditya\aiworker\model\AppUser.class
+com\aditya\aiworker\dto\ScreeningRequestEvent.class
+com\aditya\aiworker\model\ScreeningRequest.class
+com\aditya\aiworker\service\ScreeningWorkerService.class
+com\aditya\aiworker\model\ScreeningStatus.class
