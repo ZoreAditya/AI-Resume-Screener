@@ -1,0 +1,3 @@
+api-your-name.duckdns.org {
+    reverse_proxy api-service:8080
+}
