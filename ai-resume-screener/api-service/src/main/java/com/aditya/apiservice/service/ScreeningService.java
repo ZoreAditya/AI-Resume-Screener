@@ -137,6 +137,10 @@ public class ScreeningService {
         ScreeningRequest request = repository.findByIdAndUser(requestId, getCurrentUser())
                 .orElseThrow(() -> new IllegalStateException("Screening result not found."));
 
+        if (request.getStatus() != ScreeningStatus.COMPLETED) {
+            throw new IllegalStateException("PDF export is available only for completed screenings.");
+        }
+
         try (PDDocument document = new PDDocument();
              ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
             List<String> lines = buildPdfLines(request);

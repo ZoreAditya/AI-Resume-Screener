@@ -32,8 +32,8 @@ services:
     container_name: resume-postgres
     environment:
       POSTGRES_DB: resumescreener
-      POSTGRES_USER: aditya
-      POSTGRES_PASSWORD: aditya123
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
       - "5433:5432"
     volumes:
@@ -56,14 +56,14 @@ services:
     environment:
       SERVER_PORT: 8080
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/resumescreener?options=-c%20TimeZone%3DUTC
-      SPRING_DATASOURCE_USERNAME: aditya
-      SPRING_DATASOURCE_PASSWORD: aditya123
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_DATA_REDIS_HOST: redis
       SPRING_DATA_REDIS_PORT: 6379
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-      JWT_SECRET: r9Kx2mQ7vLp4NzT1cHb8WyEa5Uf3JsD0qVr6YnM2PkX9LtC4ZwF7GhS1DbR8QeUv
-      GOOGLE_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
-      GEMINI_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+ 
     ports:
       - "8080:8080"
 
@@ -77,12 +77,12 @@ services:
     environment:
       SERVER_PORT: 8081
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/resumescreener?options=-c%20TimeZone%3DUTC
-      SPRING_DATASOURCE_USERNAME: aditya
-      SPRING_DATASOURCE_PASSWORD: aditya123
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
-      GOOGLE_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
-      GEMINI_API_KEY: AIzaSyBH029KrZADhWOQD7WY3EPuGSl45AaiGWs
-
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      
     ports:
       - "8081:8081"
 

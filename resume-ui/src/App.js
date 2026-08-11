@@ -455,6 +455,11 @@ function App() {
       return;
     }
 
+    if (result?.status !== "COMPLETED") {
+      setError("PDF export is available only for completed screenings.");
+      return;
+    }
+
     return downloadHistoryReport(requestId, analysis?.candidateName);
   }
 
@@ -470,7 +475,8 @@ function App() {
       );
 
       if (!response.ok) {
-        throw new Error("Unable to export the PDF report.");
+        const errorPayload = await response.json().catch(() => ({}));
+        throw new Error(errorPayload.message || "PDF export is available only for completed screenings.");
       }
 
       const blob = await response.blob();
@@ -538,10 +544,6 @@ function App() {
     authMode === "login"
       ? "Access your saved resume analyses, PDF exports, and private history."
       : "Create your account to keep your screenings and recruiter-ready reports in one place.";
-  const authCalloutClassName = authState
-    ? "topbar-auth-callout topbar-auth-callout-success"
-    : "topbar-auth-callout";
-
   return (
     <div className="main">
       <div className="glow glow1"></div>

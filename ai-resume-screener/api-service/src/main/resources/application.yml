@@ -6,9 +6,9 @@ spring:
     name: api-service
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://127.0.0.1:5433/resumescreener?options=-c%20TimeZone%3DUTC}
-    username: ${SPRING_DATASOURCE_USERNAME:aditya}
-    password: ${SPRING_DATASOURCE_PASSWORD:aditya123}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -46,7 +46,7 @@ app:
 
 security:
   jwt:
-    secret: ${JWT_SECRET:change-this-jwt-secret-to-a-long-random-value-for-production}
+    secret: ${JWT_SECRET}
     expiration-ms: 3600000
 
 gemini:
