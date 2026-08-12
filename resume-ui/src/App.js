@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./App.css";
 
-const SCREENING_API_BASE_URL = "http://localhost:8080/api/screening";
-const AUTH_API_BASE_URL = "http://localhost:8080/api/auth";
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:8080";
+const SCREENING_API_BASE_URL = `${API_BASE_URL}/api/screening`;
+const AUTH_API_BASE_URL = `${API_BASE_URL}/api/auth`;
 const AUTH_STORAGE_KEY = "resume-screener-auth";
 
 function decodeJwtPayload(token) {
