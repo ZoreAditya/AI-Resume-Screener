@@ -46,6 +46,7 @@ public class ScreeningService {
 
     private final ScreeningRequestRepository repository;
     private final KafkaTemplate<String, ScreeningRequestEvent> kafkaTemplate;
+    private final ResumeAnalysisService resumeAnalysisService;
     private final PdfExtractorService pdfExtractorService;
     private final RedisTemplate<String, Object> redisTemplate;
     private final AuthService authService;
@@ -53,6 +54,9 @@ public class ScreeningService {
 
     @Value("${kafka.topic.screening-request}")
     private String topic;
+
+    @Value("${app.processing-mode:kafka}")
+    private String processingMode;
 
     public ScreeningResponse submitScreening(
             MultipartFile resumeFile, String jobDescription, String candidateName) throws Exception {
@@ -68,6 +72,10 @@ public class ScreeningService {
         ScreeningRequest saved = repository.save(request);
         saved.setStatus(ScreeningStatus.QUEUED);
         saved = repository.save(saved);
+
+        if ("direct".equalsIgnoreCase(processingMode)) {
+            return processDirectly(saved);
+        }
 
         ScreeningRequestEvent event = new ScreeningRequestEvent(
                 saved.getId(), candidateName, resumeText, jobDescription
@@ -89,6 +97,45 @@ public class ScreeningService {
                 ScreeningStatus.QUEUED.name(),
                 "Resume submitted and queued for Kafka-based processing."
         );
+    }
+
+    private ScreeningResponse processDirectly(ScreeningRequest request) {
+        try {
+            request.setStatus(ScreeningStatus.PROCESSING);
+            repository.save(request);
+
+            String result = resumeAnalysisService.analyze(
+                    request.getCandidateName(),
+                    request.getResumeText(),
+                    request.getJobDescription()
+            );
+
+            request.setStatus(ScreeningStatus.COMPLETED);
+            request.setResultJson(result);
+            request.setCompletedAt(java.time.LocalDateTime.now());
+            repository.save(request);
+
+            log.info("Completed direct screening for requestId: {}", request.getId());
+            return new ScreeningResponse(
+                    request.getId(),
+                    ScreeningStatus.COMPLETED.name(),
+                    "Resume screened successfully using direct AI processing."
+            );
+        } catch (Exception ex) {
+            log.error("Direct screening failed for requestId: {}", request.getId(), ex);
+            request.setStatus(ScreeningStatus.FAILED);
+            request.setResultJson("{\"error\":\"" + sanitizeErrorMessage(ex.getMessage()) + "\"}");
+            request.setCompletedAt(java.time.LocalDateTime.now());
+            repository.save(request);
+            throw new IllegalStateException("AI screening could not be completed.", ex);
+        }
+    }
+
+    private String sanitizeErrorMessage(String message) {
+        if (message == null || message.isBlank()) {
+            return "Processing failed";
+        }
+        return message.replace("\\\"", "'");
     }
 
     public Optional<ScreeningRequest> getResult(String requestId) {
