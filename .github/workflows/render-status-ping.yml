@@ -2,8 +2,8 @@ name: Ping Render API
 
 on:
   schedule:
-    # GitHub Actions schedules use UTC. This runs once each hour.
-    - cron: "0 * * * *"
+    # GitHub Actions schedules use UTC. This runs every 20 minutes.
+    - cron: "*/20 * * * *"
   workflow_dispatch:
 
 permissions:
