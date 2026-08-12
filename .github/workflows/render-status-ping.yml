@@ -1,0 +1,19 @@
+name: Ping Render API
+
+on:
+  schedule:
+    # GitHub Actions schedules use UTC. This runs once each hour.
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request API status endpoint
+        run: >-
+          curl --fail --silent --show-error --location --retry 2
+          https://ai-resume-screener-dcbw.onrender.com/api/screening/status
