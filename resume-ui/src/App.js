@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import "./App.css";
+import InterviewExperience from "./interview/InterviewExperience";
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:8080";
 const SCREENING_API_BASE_URL = `${API_BASE_URL}/api/screening`;
@@ -63,6 +64,7 @@ function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isPolling, setIsPolling] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [isInterviewOpen, setIsInterviewOpen] = useState(false);
   const intervalRef = useRef(null);
   const expiryTimeoutRef = useRef(null);
 
@@ -545,6 +547,17 @@ function App() {
     authMode === "login"
       ? "Access your saved resume analyses, PDF exports, and private history."
       : "Create your account to keep your screenings and recruiter-ready reports in one place.";
+
+  if (isInterviewOpen) {
+    return (
+      <InterviewExperience
+        history={history}
+        isAuthenticated={Boolean(authToken)}
+        onClose={() => setIsInterviewOpen(false)}
+      />
+    );
+  }
+
   return (
     <div className="main">
       <div className="glow glow1"></div>
@@ -553,6 +566,13 @@ function App() {
       <div className="container">
         <div className="topbar">
           <div className="topbar-desktop">
+            <button
+              type="button"
+              className="secondary-button topbar-button"
+              onClick={() => setIsInterviewOpen(true)}
+            >
+              AI Interview
+            </button>
             {authState ? (
               <div className="account-menu">
                 <div className="account-chip">
@@ -639,6 +659,13 @@ function App() {
               )}
 
               <div className="mobile-drawer-actions">
+                <button
+                  type="button"
+                  className="secondary-button mobile-drawer-button"
+                  onClick={() => setIsInterviewOpen(true)}
+                >
+                  AI Interview
+                </button>
                 {authState ? (
                   <>
                     <button
